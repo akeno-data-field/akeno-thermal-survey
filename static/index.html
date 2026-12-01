@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#142821">
+<title>Akeno Thermal Survey</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap heading"><div><div class="eyebrow">明野データ実験フィールド</div><h1>Thermal Survey <span class="version" id="version">Phase 1</span></h1></div><div id="mode" class="pill">接続中</div></div></header>
+<main class="wrap">
+<div id="banner" role="status" class="banner">計測装置に接続中…</div>
+<nav aria-label="画面切替"><button type="button" class="tab active" data-page="capture">撮影</button><button type="button" class="tab" data-page="settings">プリセット</button><button type="button" class="tab" data-page="history">履歴</button><button type="button" class="tab" data-page="system">装置</button></nav>
+<section id="page-capture" class="page">
+  <article class="panel live-panel">
+    <div class="section-title"><h2>ライブ温度分布</h2><span id="live-state" class="pill">待機中</span></div>
+    <div class="viewer"><div class="canvas-box"><canvas id="thermal" width="32" height="24" aria-label="温度分布"></canvas><span class="crosshair" aria-hidden="true"></span><span id="frame-overlay" class="overlay">フレームなし</span></div><div class="legend"><span id="legend-high">30°</span><div id="colorbar"></div><span id="legend-low">10°</span></div></div>
+    <div class="stats"><div><small>最低</small><strong id="stat-min">—</strong></div><div><small>中央4画素</small><strong id="stat-center">—</strong></div><div><small>最高</small><strong id="stat-max">—</strong></div><div><small>平均</small><strong id="stat-mean">—</strong></div></div>
+    <div class="tiny" id="frame-info">32 × 24 | 灰色＝無効画素</div>
+    <div class="controls grid2"><label>温度範囲<select id="range"><option value="10,30">10–30 ℃</option><option value="0,30">0–30 ℃</option><option value="15,25">15–25 ℃</option><option value="20,40">20–40 ℃</option><option value="-10,20">−10–20 ℃</option><option value="custom">カスタム</option></select></label><button id="pause" type="button" class="secondary">一時停止</button></div>
+    <div id="custom-range" class="grid2" hidden><label>下限 ℃<input id="low" type="number" min="-40" max="299" step="0.5" value="10"></label><label>上限 ℃<input id="high" type="number" min="-39" max="300" step="0.5" value="30"></label></div>
+    <div class="inline"><label class="check"><input id="flip-x" type="checkbox">左右反転</label><label class="check"><input id="flip-y" type="checkbox">上下反転</label></div>
+  </article>
+  <article class="panel">
+    <div class="section-title"><h2>調査条件</h2><button class="textbtn" id="to-session" type="button">新しいセッション</button></div>
+    <label>調査セッション<select id="session"><option value="">新規作成してください</option></select></label><p id="session-note" class="hint">日付・時間帯・暖房条件をまとめて設定します。</p>
+    <label>計測ポイント<select id="preset"><option value="">選択してください</option></select></label><p id="preset-note" class="hint">同じ立ち位置、方向、距離から撮影してください。</p>
+    <div class="grid2"><label>実測・手入力距離（m）<input id="distance" type="number" min="0.01" max="100" step="0.01" placeholder="未測定"></label><label>セルフタイマー<select id="delay"><option value="0">即時</option><option value="3">3秒</option><option value="10">10秒</option></select></label></div>
+    <label>撮影メモ<textarea id="memo" maxlength="1000" rows="2" placeholder="日射・ファン・対象物など"></textarea></label>
+    <button type="button" class="primary shutter" id="shoot" disabled>撮影・記録</button><button type="button" class="secondary" id="cancel-shot" hidden>タイマーを取消</button>
+    <p id="capture-msg" class="hint" role="status">時刻同期・セッション・ポイント・有効フレームが必要です。</p>
+  </article>
+  <article id="last-shot" class="panel" hidden><div class="section-title"><h2>最新の保存記録</h2><span class="pill good">保存済み</span></div><img id="last-image" alt="最新の保存画像"><p id="last-info"></p><a id="last-json" class="link" href="#">JSONを取得</a></article>
+</section>
+<section id="page-settings" class="page" hidden>
+  <article class="panel" id="session-panel"><h2>調査セッションの新規作成</h2><p class="hint">調査のたびに作成します。既存セッションは履歴として保持します。</p><form id="session-form"><div class="grid2"><label>調査日<input name="survey_date" type="date" required></label><label>時間帯<select name="time_slot" required></select></label></div><label>セッション名（任意）<input name="name" maxlength="100" placeholder="例：冬季・日射前"></label><div class="grid2"><label>暖房状況<input name="heating" maxlength="200" placeholder="停止・稼働中など"></label><label>循環ファン<input name="fan" maxlength="200" placeholder="停止・強・弱など"></label></div><label>共通条件<textarea name="conditions" maxlength="500" rows="3" placeholder="外気温、日射、窓の開閉など"></textarea></label><button type="submit" class="primary">作成して撮影画面へ</button></form><p id="session-msg" role="status" class="hint"></p></article>
+  <article class="panel"><h2>計測ポイントの登録・編集</h2><p class="hint">IDは固定です。変更履歴は撮影データに保存されます。使わなくなったポイントは無効化できます。</p><label>編集するポイント<select id="edit-preset"><option value="">新規登録</option></select></label><form id="preset-form"><div class="grid2"><label>ID（英数字・_・-）<input name="id" pattern="[A-Za-z0-9_\-]{1,32}" maxlength="32" required placeholder="例：U03"></label><label>表示名<input name="name" maxlength="100" required></label></div><div class="grid2"><label>エリア<input name="area" maxlength="200"></label><label>対象物<input name="target" maxlength="200"></label></div><label>立ち位置<input name="position" maxlength="200" placeholder="例：リビング床下入口から1m"></label><label>方向<input name="direction" maxlength="200" placeholder="例：北向き・水平"></label><label>基準距離（m、任意）<input name="distance_m" type="number" min="0.01" max="100" step="0.01"></label><label class="check"><input name="archived" type="checkbox">無効化（撮影時の選択肢から外す）</label><button type="submit" class="primary">ポイントを保存</button></form><p id="preset-msg" role="status" class="hint"></p></article>
+</section>
+<section id="page-history" class="page" hidden>
+  <article class="panel"><div class="section-title"><h2>撮影履歴</h2><button type="button" class="secondary" id="refresh-history">更新</button></div><label>セッションで絞り込み<select id="history-session"><option value="">すべて</option></select></label><p id="history-count" class="hint"></p><a id="export" href="/api/export.zip" class="primary buttonlink">選択範囲をZIPで保存</a><div id="history-list"></div></article>
+</section>
+<section id="page-system" class="page" hidden>
+  <article class="panel"><h2>装置の状態</h2><dl id="health"><dt>電源</dt><dd>取得中</dd></dl><p class="hint">バッテリー残量は取得できません。電圧不足の現在値・起動後履歴を表示します。</p></article>
+  <article class="panel"><h2>Wi-Fi 切替</h2>
+    <dl id="wifi-info"><dt>接続</dt><dd>確認中</dd></dl>
+    <p id="wifi-warning" class="hint" hidden></p>
+    <div class="grid2"><button id="wifi-ap" type="button" class="secondary" disabled>アクセスポイントへ</button><button id="wifi-home" type="button" class="secondary" disabled>家庭内Wi-Fiへ</button></div>
+    <p id="wifi-instructions" class="hint">切替後はスマートフォンのWi-Fiを変更し、接続先のアドレスでページを開き直してください。3分以内に確定しなければ自動復帰します。</p>
+    <p class="hint" id="wifi-links" hidden><a class="link" id="wifi-next-link" href="#">切替先の画面を開く</a> <a class="link" id="wifi-alt-link" href="#" hidden>以前の家庭内IPで開く</a></p>
+    <button id="wifi-confirm" type="button" class="primary" hidden disabled>新しい接続を確定する</button>
+    <p id="wifi-msg" role="status" class="hint"></p>
+  </article>
+  <article class="panel"><h2>時刻同期</h2><p id="clock-status" class="hint">同期前</p><p class="hint">スマートフォンの日時を受け取り、装置の単調増加時計に紐づけます。OS時刻は変更しません。ブラウザの時計が正しいことを確認してください。</p><button id="sync-clock" type="button" class="secondary">この端末の時刻に同期</button></article>
+  <article class="panel"><h2>電源を切る</h2><p class="hint">撮影が終わったら、装置の停止を確認してからUSB給電を取り外してください。</p><button id="shutdown" type="button" class="danger" disabled>安全にシャットダウン</button><p id="shutdown-msg" class="hint" role="status">初期状態では無効です。</p></article>
+</section>
+</main>
+<footer class="wrap">AKENO DATA FIELD / MLX90640 · オフライン計測</footer>
+</body></html>

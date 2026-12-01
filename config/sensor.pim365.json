@@ -1,0 +1,9 @@
+{
+  "breakout_vendor": "Pimoroni",
+  "breakout_model": "PIM365",
+  "fov_deg_nominal": [
+    55,
+    35
+  ],
+  "i2c_address": "0x33"
+}

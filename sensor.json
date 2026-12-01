@@ -1,0 +1,6 @@
+{
+  "breakout_vendor": null,
+  "breakout_model": null,
+  "fov_deg_nominal": null,
+  "i2c_address": "0x33"
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "id": "L01",
+    "name": "リビング・床",
+    "area": "リビング",
+    "target": "床",
+    "position": "",
+    "direction": "",
+    "distance_m": null
+  },
+  {
+    "id": "L02",
+    "name": "リビング・壁",
+    "area": "リビング",
+    "target": "壁",
+    "position": "",
+    "direction": "",
+    "distance_m": null
+  },
+  {
+    "id": "L03",
+    "name": "リビング・窓",
+    "area": "リビング",
+    "target": "窓・サッシ",
+    "position": "",
+    "direction": "",
+    "distance_m": null
+  },
+  {
+    "id": "B01",
+    "name": "寝室・床",
+    "area": "寝室",
+    "target": "床",
+    "position": "",
+    "direction": "",
+    "distance_m": null
+  },
+  {
+    "id": "U01",
+    "name": "床下・基礎",
+    "area": "床下",
+    "target": "基礎",
+    "position": "",
+    "direction": "",
+    "distance_m": null
+  },
+  {
+    "id": "P01",
+    "name": "対象面・計測点1",
+    "area": "",
+    "target": "",
+    "position": "",
+    "direction": "",
+    "distance_m": null
+  }
+]

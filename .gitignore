@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+wheelhouse/
+wheelhouse.sha256.json
+data/
+data-demo/
+credentials.json
+*.zip
+*.tar.gz
+*.log
+.env
+.DS_Store
+
+data-*/
