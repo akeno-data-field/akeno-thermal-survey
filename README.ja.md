@@ -4,6 +4,14 @@
 
 [English](README.md) · [明野データ実験フィールド](https://akeno-data-field.kenkoichiban.jp/)
 
+## 操作画面
+
+v0.2.0のデモモードによる日本語UIの表示例です。温度および調査内容はすべて模擬データです。画像をクリックすると拡大表示できます。
+
+| ライブ温度分布・撮影 | 調査セッション・計測ポイント | 撮影履歴・エクスポート |
+| :---: | :---: | :---: |
+| <a href="docs/screenshots/capture.png"><img src="docs/screenshots/capture.png" alt="ライブ温度分布・撮影" width="240"></a> | <a href="docs/screenshots/presets.png"><img src="docs/screenshots/presets.png" alt="調査セッション・計測ポイント" width="240"></a> | <a href="docs/screenshots/history.png"><img src="docs/screenshots/history.png" alt="撮影履歴・エクスポート" width="240"></a> |
+
 ## 目的
 
 高解像度のサーモグラフィー写真の撮影ではなく、近接した床・壁・基礎・設備など、比較的大きな対象面の温度分布を繰り返し測定し、後から定量的に比較・分析するための計測器です。MLX90640の32×24画素をすべて保存します。距離が離れるほど細部を識別しにくくなります。空気温度、熱流量、距離は直接測定しません。表面の放射率・反射・計測角度・センサーの状態も測温に影響します。

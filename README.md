@@ -4,6 +4,14 @@ Browser-based surface temperature mapping and survey tool for MLX90640 infrared 
 
 [日本語 README](README.ja.md) · [Akeno Data Field](https://akeno-data-field.kenkoichiban.jp/) · [AFP Lab](https://github.com/akeno-data-field/afp-lab)
 
+## Screenshots
+
+Screenshots of the Japanese interface in v0.2.0 demo mode. All temperatures and survey entries are synthetic examples. Select an image to view it at full size.
+
+| Live temperature map & capture | Survey sessions & measurement presets | Capture history & export |
+| :---: | :---: | :---: |
+| <a href="docs/screenshots/capture.png"><img src="docs/screenshots/capture.png" alt="Live temperature map & capture" width="240"></a> | <a href="docs/screenshots/presets.png"><img src="docs/screenshots/presets.png" alt="Survey sessions & measurement presets" width="240"></a> | <a href="docs/screenshots/history.png"><img src="docs/screenshots/history.png" alt="Capture history & export" width="240"></a> |
+
 ## Purpose
 
 A low-cost measurement instrument for repeatable surveys of surface temperature distributions, rather than a high-resolution thermographic photography system. The MLX90640 measures 32 × 24 pixels (768 values). Large, nearby surfaces such as floors, walls, concrete foundations and equipment are particularly suitable. It does not measure air temperature, heat flux, or distance. Small details become harder to resolve as distance increases. Reflectivity, emissivity, viewing angle and sensor/environment temperature affect readings; no calibration accuracy is claimed. The application uses the driver's nominal emissivity (0.95) and retains invalid pixels.
